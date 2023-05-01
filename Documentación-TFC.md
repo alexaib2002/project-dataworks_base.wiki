@@ -195,6 +195,28 @@ Configuración de **npm**. (*Gestor de paquetes de **node.js**, el entorno de ej
 
 De este modo, el entorno de desarrollo estará listo, y los miembros del equipo podrán trabajar con el mismo entorno en cualquier dispositivo.
 
+El proyecto contendrá los siguientes paquetes:
+
+```
+# my-nextron-app@1.0.0 /home/alexaib/Projects/Electron/dataManager
+├── @emotion/cache@11.10.8
+├── @emotion/react@11.10.8
+├── @emotion/server@11.10.0
+├── @emotion/styled@11.10.8
+├── @mui/material@5.12.2
+├── @types/node@18.16.3
+├── @types/react@18.2.0
+├── electron-builder@23.6.0
+├── electron-serve@1.1.0
+├── electron-store@8.1.0
+├── electron@21.4.4
+├── next@12.3.4
+├── nextron@8.5.0
+├── react-dom@18.2.0
+├── react@18.2.0
+└── typescript@4.9.5
+```
+
 ### Costes de desarrollo
 
 La aplicación está siendo desarrollada para poder ser adaptada a las necesidades de un cliente cualquiera, de modo que con apenas aplicar un tema nuevo y extender clases/funciones existentes pueda ajustarse a los requerimientos de un nuevo usuario.
@@ -202,3 +224,5 @@ La aplicación está siendo desarrollada para poder ser adaptada a las necesidad
 Es decir, el proyecto busca crear una base unificada y "abstracta" para una familia de futuras aplicaciones, pudiendo actualizar la base y las aplicaciones derivadas en cascada, en caso de solución de errores, o actualizar aplicaciones específicas en caso de un nuevo requerimiento por parte de un cliente.
 
 Dicho esto, es difícil estimar los costes que deberían ser cargados a un cliente en específico. La base tendrá un coste en forma de suscripción por versiones, aún por definir, y las modificaciones realizadas específicamente para cada cliente serán evaluadas individualmente.
+
+Dado que tanto las dependencias del software como las herramientas que serán necesarias para trabajar en el proyecto no están restringidas por licencias de pago, el coste inicial para trabajar en el proyecto será cero. Asimismo, dado que el software se ejecutará de forma local y no requerirá ningún servidor, no se estima ningún coste de mantenimiento a corto, medio y largo plazo.
