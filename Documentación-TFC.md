@@ -81,9 +81,13 @@ embeber una aplicación basada en next.js dentro de un entorno Electron.
 Enlaces relevantes:
 
 Electron: https://www.electronjs.org/
+
 Capacitor: https://github.com/capacitor-community/electron
+
 SQLite: https://sqlite.org/index.html
+
 next.js: https://nextjs.org/
+
 Nextron: https://github.com/saltyshiomix/nextron
 
 ## Planificación
