@@ -1,0 +1,204 @@
+# Información del proyecto
+
+## Antecedentes
+La gestión de datos para un individuo se trata de una cuestión que ha abierto muchos debates.
+Hay usuarios que prefieren el uso de hojas de cálculo, con la desventaja de tener que realizar
+grandes modificaciones sobre la estructura original cada vez que se desee cambiar cómo
+interactúan los datos o la propia estructura de datos. A su vez, otros tantos que escogen una
+gestión mediante bases de datos pensadas para usuarios finales, aún con las limitaciones que
+impondrá el utilizar una aplicación cerrada para conectarla con aplicaciones de terceros.
+
+## Motivación
+La meta de este proyecto es satisfacer esta necesidad, dotando a los usuarios con una interfaz
+de usuario sencilla y extensible, basada en tecnologías web. De este modo, se conseguirá una
+aplicación multiplataforma, fácilmente expansible, que permita al usuario ajustarla a sus
+necesidades específicas, sin aumentar la complejidad más allá de lo necesario.
+El cliente simulado que hará uso de esta aplicación será el administrador de una residencia
+canina. De este modo, se pondrá a prueba la capacidad de adaptación que tendrá la aplicación
+con un caso concreto.
+
+## Objetivos
+En base a los puntos anteriormente expuestos, los objetivos de este proyecto será tratar de, la
+mejor forma posible, tratar de solventar las dificultades que pueda encontrar un usuario, tanto
+inexperto como experto, a la hora de administrar los datos que requiera.
+El cliente simulado que hará uso de esta aplicación será el administrador de una residencia
+canina. De este modo, se pondrá a prueba la capacidad de adaptación que tendrá la aplicación
+con un caso concreto.
+1. **Flexibilidad**. La aplicación debe poder ser modificada para cumplir exactamente con las
+expectativas del cliente, de modo que la creación de temas deberá ser una prioridad.
+
+2. **Simplicidad**. Una vez que esté en manos del cliente, se espera que la aplicación sea lo
+más simple e intuitiva posible, de modo que apenas se requiera formación para obtener
+un alto grado de productividad.
+
+3. **Estabilidad**. Basándose en tecnologías altamente probadas, la aplicación no deberá
+presentar ningún fallo u otro tipo de error que pueda poner en riesgo el trabajo del
+cliente.
+
+4. **Portabilidad**. Se espera que la aplicación pueda ser fácilmente distribuida tanto a
+plataformas móviles como a plataformas de escritorio, con las menores modificaciones
+posibles al código. Al tener una única base de código, se propiciarán los tres objetivos
+listados anteriormente.
+
+# Desarrollo de la práctica
+
+## Especificaciones
+
+Con estos objetivos en cuenta, se propone el uso de la tecnología Electron. De este modo, se
+conseguirá hacer una base de código uniforme para todas las plataformas, en JavaScript (o
+TypeScript), y de forma similar, una forma estándar de crear interfaces de usuario, provista con
+HTML y hojas de estilo CSS.
+
+Electron se basa en una aplicación multiproceso, fomentando el patrón de desarrollo MVC,
+descrita por dos procesos principales:
+
+* Main, basado en el framework node.js, actuará como el backend de la
+aplicación (ej: Escritura en sistema de archivos, consultas a la BD).
+
+* Renderer, similar a un script de una página web. Permitirá dotar de dinamismo a
+la página web, con animaciones, interacciones en tiempo real con el usuario, entre otras
+características.
+
+Al igual, Electron permite una fácil exportación a sistemas operativos de escritorio. En el caso de
+plataformas móviles, no existe un soporte directo. Aún así, el proyecto Capacitor permite generar
+paquetes APK y nativos a iOS, de modo que no existiría ningún impedimento.
+
+Para almacenar datos, inicialmente se plantea la utilización de la base de datos SQLite, dado su
+alto nivel de portabilidad y eficiencia.
+
+Como no se espera tratar una cantidad masiva de datos, ni será necesaria la implementación de
+concurrencia o acceso por parte de usuarios externos, se ha descartado la utilización de bases
+de datos en servidor (como PostreSQL, MangoDB u otras relacionales/no-SQL que deban
+administrarse como servicio).
+
+El framework seleccionado para realizar la interfaz gráfica será next.js, basado en React, 
+una librería que destaca por su simplicidad y amplio soporte en la comunidad. Soportado por
+la plataforma Vercel, permite crear interfaces gráficas basadas en tecnologías web rápidamente.
+
+Como base para la aplicación, se utilizará el proyecto de código abierto **nextron**, que permite
+embeber una aplicación basada en next.js dentro de un entorno Electron.
+
+Enlaces relevantes:
+
+Electron: https://www.electronjs.org/
+Capacitor: https://github.com/capacitor-community/electron
+SQLite: https://sqlite.org/index.html
+next.js: https://nextjs.org/
+Nextron: https://github.com/saltyshiomix/nextron
+
+## Planificación
+
+La gestión del proyecto se realizará desde la plataforma GitHub. Igualmente, el progreso
+realizado será registrado en un tablero Kanban, con todas las propuestas y elementos en los que
+se esté trabajando actualmente. El sistema de control de versiones será Git.
+Cada nueva release será un cambio sustancial al proyecto. Las versiones de pre-lanzamiento
+(0.X) serán incrementales, y no se espera que sean completamente funcionales ni libres de
+errores.
+
+Las versiones post-lanzamiento serán únicamente mejoras a las características ya existentes en
+el proyecto. No se permitirán cambios que requieran refactorizaciones u otro tipo de cambios de
+gran envergadura una vez sea lanzada la primera versión estable (1.0).
+
+La idea tras estas políticas de desarrollo es poder distinguir fácilmente para tanto miembros del
+equipo, como a los tutores el progreso del proyecto, al igual que permitir independencia a los
+miembros del equipo a la hora de trabajar.
+
+## Descripción del trabajo realizado
+
+### Preparación de entorno
+
+Los pasos seguidos para la preparación del entorno de trabajo del proyecto han sido los siguientes:
+
+Como IDE principal, se ha escogido **Microsoft Visual Studio Code**. Flexible, buen soporte para desarrollo web, y con un amplio soporte de extensiones, será el IDE más recomendado para poder trabajar sin problemas.
+
+Para desarrollo web, se ha introducido Visual Studio dentro de un contenedor para desarrollo, con todas sus dependencias necesarias (node.js, Chromium...). De este modo, se garantiza la compatibilidad y portabilidad del entorno de trabajo, y se evitarán futuros imprevistos.
+
+Para lograrlo, se ha utilizado la herramienta *Toolbox*, basada en Podman, gestor de contenedores alternativo a Docker, con la particularidad de no requerir ningún daemon/engine para poder iniciar contenedores basados en sistemas operativos Red Hat Linux (Fedora y Red Hat Enterprise). La principal ventaja es la transparente integración con el host (exposición del sistema de archivos del host, creación de ventanas), y utilizar el directorio personal del usuario como volumen de almacenamiento persistente.
+
+La imagen del sistema que ejecuta el contenedor es Fedora 38, la última versión en la fecha de realización del proyecto de Fedora Linux. La lista del software instalado dentro del contenedor es la siguiente:
+
+```
+# $ dnf history userinstalled
+# Packages installed by user
+bash-5.2.15-3.fc38.x86_64
+bash-completion-1:2.11-9.fc38.noarch
+bc-1.07.1-17.fc38.x86_64
+bzip2-1.0.8-13.fc38.x86_64
+chromium-112.0.5615.121-2.fc38.x86_64
+code-1.77.3-1681292829.el7.x86_64
+coreutils-9.1-11.fc38.x86_64
+diffutils-3.9-1.fc38.x86_64
+dnf-4.15.0-1.fc38.noarch
+dnf-plugins-core-4.4.0-1.fc38.noarch
+fedora-release-container-38-34.noarch
+fedora-repos-modular-38-1.noarch
+flatpak-spawn-1.0.5-3.fc38.x86_64
+fpaste-0.4.3.0-2.fc38.noarch
+git-2.40.1-1.fc38.x86_64
+glibc-all-langpacks-2.37-1.fc38.x86_64
+gnupg2-smime-2.4.0-3.fc38.x86_64
+gvfs-client-1.50.4-1.fc38.x86_64
+hostname-3.23-8.fc38.x86_64
+iproute-6.1.0-1.fc38.x86_64
+iputils-20221126-2.fc38.x86_64
+keyutils-1.6.1-6.fc38.x86_64
+less-608-2.fc38.x86_64
+lsof-4.96.3-3.fc38.x86_64
+man-db-2.11.2-2.fc38.x86_64
+man-pages-6.04-1.fc38.noarch
+mesa-dri-drivers-23.0.3-1.fc38.x86_64
+mesa-vulkan-drivers-23.0.3-1.fc38.x86_64
+mtr-2:0.95-5.fc38.x86_64
+nano-default-editor-7.2-2.fc38.noarch
+nodejs20-full-i18n-1:19.8.1-7.fc38.x86_64
+nss-mdns-0.15.1-8.fc38.x86_64
+openssh-clients-9.0p1-15.fc38.x86_64
+passwd-0.80-14.fc38.x86_64
+pigz-2.7-3.fc38.x86_64
+procps-ng-3.3.17-9.fc38.x86_64
+rootfiles-8.1-33.fc38.noarch
+rpm-4.18.1-1.fc38.x86_64
+rsync-3.2.7-2.fc38.x86_64
+sudo-1.9.13-1.p2.fc38.x86_64
+tar-2:1.34-8.fc38.x86_64
+tcpdump-14:4.99.4-1.fc38.x86_64
+time-1.9-20.fc38.x86_64
+traceroute-3:2.1.2-1.fc38.x86_64
+tree-2.1.0-2.fc38.x86_64
+unzip-6.0-60.fc38.x86_64
+util-linux-2.38.1-4.fc38.x86_64
+util-linux-core-2.38.1-4.fc38.x86_64
+vim-minimal-2:9.0.1486-1.fc38.x86_64
+vte-profile-0.72.1-1.fc38.x86_64
+wget-1.21.3-5.fc38.x86_64
+which-2.21-39.fc38.x86_64
+whois-5.5.16-1.fc38.x86_64
+words-3.0-41.fc38.noarch
+xorg-x11-xauth-1:1.1.2-3.fc38.x86_64
+xz-5.4.1-1.fc38.x86_64
+yum-4.15.0-1.fc38.noarch
+zip-3.0-36.fc38.x86_64
+zsh-5.9-5.fc38.x86_64
+```
+
+Si bien es cierto que no será requerido por todos los miembros del equipo, será necesario de cara a la presentación final del proyecto, para garantizar la inexistencia de fallos por culpa del entorno.
+
+Configuración de **npm**. (*Gestor de paquetes de **node.js**, el entorno de ejecución en el que se ejecutará la aplicación Electron. Deberá ser utilizado para poder gestionar las dependencias del proyecto)*
+
+- Para crear el proyecto con una base utilizando el tema visual Material UI, de Google, se ejecuta el siguiente comando dentro del contenedor de desarrollo web:
+
+```npx create-nextron-app dataManager --example with-material-ui```
+
+- Una vez dentro del directorio del proyecto, se podrá ejecutar la aplicación en modo desarrollador para asegurar que todas las dependencias han sido correctamente instaladas con el siguiente comando:
+
+```npm run dev```
+
+De este modo, el entorno de desarrollo estará listo, y los miembros del equipo podrán trabajar con el mismo entorno en cualquier dispositivo.
+
+### Costes de desarrollo
+
+La aplicación está siendo desarrollada para poder ser adaptada a las necesidades de un cliente cualquiera, de modo que con apenas aplicar un tema nuevo y extender clases/funciones existentes pueda ajustarse a los requerimientos de un nuevo usuario.
+
+Es decir, el proyecto busca crear una base unificada y "abstracta" para una familia de futuras aplicaciones, pudiendo actualizar la base y las aplicaciones derivadas en cascada, en caso de solución de errores, o actualizar aplicaciones específicas en caso de un nuevo requerimiento por parte de un cliente.
+
+Dicho esto, es difícil estimar los costes que deberían ser cargados a un cliente en específico. La base tendrá un coste en forma de suscripción por versiones, aún por definir, y las modificaciones realizadas específicamente para cada cliente serán evaluadas individualmente.
