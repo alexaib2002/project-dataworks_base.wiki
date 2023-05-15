@@ -258,6 +258,18 @@ Los resultados de las pruebas serán adjuntos en la entrega final del proyecto.
 
 # Conclusiones
 
+## Aportaciones:
+En este proyecto se ha logrado desarrollar una aplicación multiplataforma basada en tecnologías web, con una interfaz de usuario sencilla y extensible para gestionar datos, que permite a los usuarios ajustarla a sus necesidades específicas sin aumentar la complejidad más allá de lo necesario. La aplicación se ha diseñado teniendo en cuenta la flexibilidad, simplicidad, estabilidad y portabilidad.
+
+Se ha utilizado el framework Electron, que proporciona una base de código uniforme para todas las plataformas, en JavaScript o TypeScript, y una forma estándar de crear interfaces de usuario, provista con HTML y hojas de estilo CSS. Además, Electron permite una fácil exportación a sistemas operativos de escritorio y el proyecto Capacitor permite generar paquetes APK y nativos a iOS.
+
+Para almacenar los datos se ha utilizado la base de datos SQLite, que ofrece un alto nivel de portabilidad y eficiencia. Se ha descartado la utilización de bases de datos en servidor, como PostreSQL o MangoDB, debido a que no se espera tratar una cantidad masiva de datos, ni será necesaria la implementación de concurrencia o acceso por parte de usuarios externos.
+
+La interfaz gráfica se ha desarrollado utilizando el framework next.js, basado en React, que destaca por su simplicidad y amplio soporte en la comunidad. Se ha utilizado el proyecto de código abierto nextron para embeber la aplicación basada en next.js dentro de un entorno Electron.
+
+## Trabajo futuro:
+Como trabajo futuro, se podría considerar la implementación de una versión móvil de la aplicación, utilizando el proyecto Capacitor para generar paquetes APK y nativos a iOS. También se podría estudiar la posibilidad de utilizar otras bases de datos para almacenar los datos, dependiendo de las necesidades del usuario. Por último, se podría explorar la posibilidad de incorporar funcionalidades de inteligencia artificial o machine learning para ofrecer recomendaciones personalizadas al usuario.
+
 # Bibliografía y webgrafía
 
 # Anexos
