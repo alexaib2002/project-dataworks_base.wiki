@@ -255,3 +255,10 @@ _Ejemplo: Ventana de depuración de tiempos de ejecución en Chromium_
 ***
 
 Los resultados de las pruebas serán adjuntos en la entrega final del proyecto. 
+
+# Conclusiones
+
+# Bibliografía y webgrafía
+
+# Anexos
+
