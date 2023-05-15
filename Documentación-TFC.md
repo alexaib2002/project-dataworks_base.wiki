@@ -272,5 +272,14 @@ Como trabajo futuro, se podría considerar la implementación de una versión m�
 
 # Bibliografía y webgrafía
 
+* Electron: https://www.electronjs.org/
+Capacitor: https://github.com/capacitor-community/electron
+
+* SQLite: https://sqlite.org/index.html
+
+* Next.js: https://nextjs.org/
+
+* Nextron: https://github.com/saltyshiomix/nextron
+
 # Anexos
 
