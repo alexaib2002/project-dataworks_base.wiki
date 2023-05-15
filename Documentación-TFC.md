@@ -230,3 +230,28 @@ Es decir, el proyecto busca crear una base unificada y "abstracta" para una fami
 Dicho esto, es difícil estimar los costes que deberían ser cargados a un cliente en específico. La base tendrá un coste en forma de suscripción por versiones, aún por definir, y las modificaciones realizadas específicamente para cada cliente serán evaluadas individualmente.
 
 Dado que tanto las dependencias del software como las herramientas que serán necesarias para trabajar en el proyecto no están restringidas por licencias de pago, el coste inicial para trabajar en el proyecto será cero. Asimismo, dado que el software se ejecutará de forma local y no requerirá ningún servidor, no se estima ningún coste de mantenimiento a corto, medio y largo plazo.
+
+## Resultados y validación
+
+Para el desarrollo del proyecto, se desea seguir una metodología de trabajo similar a Scrum. 
+Esto significa que constantemente habrá una validación del trabajo realizado en cada sprint/milestone con respecto a lo planteado en la descripción de la misma.
+De este modo, se garantizará que todas las propuestas sean realistas, y no corran riesgo de posponerse de forma indefinida ni de dejar al proyecto en un estado de "[Development Hell](https://es.wikipedia.org/wiki/Infierno_del_desarrollo)".
+
+Dado que la aplicación está pensada para ser expansible, se deberá asegurar que el proyecto puede servir como una base fiable y robusta.
+
+Gracias al tipado estático que provee TypeScript con las extensiones de linting, se pueden encontrar y evitar muchos errores relacionados con tipos de datos que de otro modo serían únicamente identificables en tiempo de ejecución en JavaScript.
+
+Al usar un framework declarativo basado en React como Next.js, se minimiza la posibilidad de errores, dado que gran parte del desarrollo de la interfaz se ha delegado a dicha librería.
+
+Para probar la correcta funcionalidad de todos los métodos back-end de la aplicación, como la escritura y lectura de datos y de preferencias de usuario, se contempla la posibilidad de emplear el framework de unit testing provisto nativamente por Electron.
+
+Por último, para asegurar el rendimiento correcto de la aplicación, se hará uso de las herramientas de depuración incluidas en la rutina de Chromium embebida dentro de Electron, de modo que se pueda investigar problemas en la ejecución del programa, tales como tiempos de carga y renderizado en distintos dispositivos, entre otros.
+
+***
+
+_Ejemplo: Ventana de depuración de tiempos de ejecución en Chromium_
+![image](https://github.com/alexaib2002/dam2-final-project/assets/66980937/d46db192-2db4-42f8-9864-e170e9a1d0dc)
+
+***
+
+Los resultados de las pruebas serán adjuntos en la entrega final del proyecto. 
