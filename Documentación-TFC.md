@@ -284,3 +284,49 @@ Como trabajo futuro, se podría considerar la implementación de una versión m�
 
 # Anexos
 
+## Informe General: Desarrollo de Aplicación de Gestión de Datos
+
+ Durante este proyecto, nos hemos enfocado en proporcionar una solución sencilla y flexible, basada en tecnologías web, que permita a los usuarios adaptarla a sus requisitos específicos sin añadir complejidad innecesaria. Para poner a prueba la capacidad de adaptación de la aplicación en un contexto real, hemos utilizado como caso de estudio la administración de una residencia canina.
+
+Este informe resalta los aspectos clave del desarrollo de nuestra aplicación de gestión de datos, la cual busca abordar los desafíos actuales en este campo. Nuestro enfoque en la estabilidad y portabilidad nos ha permitido desarrollar una solución que cumple con las expectativas de los usuarios y se adapta a diferentes entornos. Esto nos ha permitido crear una aplicación multiplataforma, fácilmente escalable, que se pueda adaptar a las necesidades específicas de cada usuario sin aumentar la complejidad más allá de lo necesario.
+
+## Directrices Particulares para el Proyecto de Desarrollo de Aplicación de Gestión de Datos
+
+### Alcance del proyecto:
+a. El proyecto se enfocará en desarrollar una aplicación de gestión de datos para el cliente simulado, que es el administrador de una residencia canina.
+b. La aplicación deberá permitir al administrador gestionar la información de los perros, incluyendo datos como nombre, raza, historial médico y reservas de alojamiento.
+
+### Requisitos técnicos:
+a. La aplicación se desarrollará utilizando tecnologías web, asegurando su compatibilidad multiplataforma y acceso desde dispositivos móviles y de escritorio.
+b. Se utilizará una base de datos para almacenar y administrar la información de los perros y las reservas de alojamiento.
+
+### Interfaz de usuario:
+a. La interfaz de usuario deberá ser intuitiva, fácil de usar y adaptada a las necesidades del administrador de la residencia canina.
+b. Se priorizará la flexibilidad y personalización de la interfaz, permitiendo al administrador ajustarla según sus preferencias y requerimientos.
+
+### Funcionalidades clave:
+a. Registro y gestión de perros: La aplicación permitirá ingresar y actualizar los datos de los perros, incluyendo información médica, alimentación y cuidados especiales.
+b. Reservas de alojamiento: Se implementará un sistema para realizar y gestionar reservas de alojamiento para los perros, incluyendo fechas, tipo de alojamiento y servicios adicionales.
+
+## Directrices particulares para los listados de programas
+
+### Listado de Programas:
+
+* @emotion/cache@11.10.8: Biblioteca de almacenamiento en caché para emociones en React.
+* @emotion/react@11.10.8: Biblioteca para usar estilos emocionales en aplicaciones de React.
+* @emotion/server@11.10.0: Módulo de servidor para emociones en React.
+* @emotion/styled@11.10.8: Biblioteca para estilizar componentes utilizando emociones en React.
+* @mui/material@5.12.2: Biblioteca de componentes de interfaz de usuario de Material-UI.
+* @types/node@18.16.3: Definiciones de tipo para Node.js.
+* @types/react@18.2.0: Definiciones de tipo para React.
+* electron-builder@23.6.0: Herramienta para crear instaladores y paquetes de aplicaciones de Electron.
+* electron-serve@1.1.0: Módulo para servir archivos estáticos en aplicaciones de Electron.
+* electron-store@8.1.0: Almacenamiento de datos persistente para aplicaciones de Electron.
+* electron@21.4.4: Plataforma de desarrollo de aplicaciones de escritorio utilizando tecnologías web.
+* next@12.3.4: Marco de desarrollo de React para crear aplicaciones web y estáticas.
+* nextron@8.5.0: Kit de herramientas para desarrollar aplicaciones de Electron con Next.js.
+* react-dom@18.2.0: Biblioteca para renderizar componentes de React en el navegador.
+* react@18.2.0: Biblioteca principal para construir interfaces de usuario utilizando componentes de React.
+* typescript@4.9.5: Lenguaje de programación tipado utilizado para el desarrollo de aplicaciones JavaScript a gran escala.
+
+Este listado incluye los programas y bibliotecas utilizados en el paquete my-nextron-app@1.0.0 del proyecto ubicado en /home/alexaib/Projects/Electron/dataManager. Estos programas y bibliotecas son parte del entorno de desarrollo y permiten la construcción y funcionamiento de la aplicación.
