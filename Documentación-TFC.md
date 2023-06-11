@@ -13,17 +13,12 @@ La meta de este proyecto es satisfacer esta necesidad, dotando a los usuarios co
 de usuario sencilla y extensible, basada en tecnologías web. De este modo, se conseguirá una
 aplicación multiplataforma, fácilmente expansible, que permita al usuario ajustarla a sus
 necesidades específicas, sin aumentar la complejidad más allá de lo necesario.
-El cliente simulado que hará uso de esta aplicación será el administrador de una residencia
-canina. De este modo, se pondrá a prueba la capacidad de adaptación que tendrá la aplicación
-con un caso concreto.
 
 ## Objetivos
 En base a los puntos anteriormente expuestos, los objetivos de este proyecto será tratar de, la
 mejor forma posible, tratar de solventar las dificultades que pueda encontrar un usuario, tanto
 inexperto como experto, a la hora de administrar los datos que requiera.
-El cliente simulado que hará uso de esta aplicación será el administrador de una residencia
-canina. De este modo, se pondrá a prueba la capacidad de adaptación que tendrá la aplicación
-con un caso concreto.
+
 1. **Flexibilidad**. La aplicación debe poder ser modificada para cumplir exactamente con las
 expectativas del cliente, de modo que la creación de temas deberá ser una prioridad.
 
