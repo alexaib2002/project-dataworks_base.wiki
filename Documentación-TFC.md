@@ -258,6 +258,12 @@ Centrandose en la funcionalidad que aporta cada fichero, se encontraría lo sigu
 
 Su fichero principal es `background.ts`. Se ejecuta en segundo plano, y tal y como se describió anteriormente, es el fichero principal del proceso `main`. Contiene una serie de escuchadores, los cuáles ejecutarán una función lambda ante un cambio en la aplicación. A este cambio se le conoce como *señal*, y es la forma principal que tienen `main` y `renderer` de comunicarse.
 
+Las señales se mandan a través de un sistema, conocido como `IPC` (InterProcess Communication). De este modo, tanto `main` como `renderer` pueden intercambiar información.
+
+Es importante resaltar que son métodos asíncronos, dado que son procesos distintos y no pueden bloquearse el uno al otro. Las señales que manda y escucha el proceso `renderer` las realiza mediante su `ipcRenderer`, y el `main`, mediante su `ipcMain`.
+
+De este modo, se puede especificar una función que se ejecute tras la respuesta del `ipc` del proceso contrario.
+
 A continuación, se detallará en profundidad `background.ts`:
 
 Importa los módulos app e ipcMain de Electron, así como las funciones createWindow y dbManager del archivo helpers. También importa el módulo serve de electron-serve.
@@ -289,6 +295,12 @@ Igualmente, se cuenta con una serie de scripts de ayuda (helpers) que permiten s
 - `index.ts` exporta a los dos módulos citados anteriormente a `background.ts`.
 
 ### Proceso RENDERER
+
+Como se explico anteriormente, es el proceso encargado de realizar todos el trabajo relacionado con las páginas web. 
+
+El código fuente de este proceso contiene tanto páginas como componentes. Las páginas son accesibles y se pueden establecer como el contenido de una ventana, mientras que un componente está orientado a ser reutilizable y a ser contenido dentro de una o varias páginas.
+
+Se encuentran las siguientes páginas y componentes:
 
 #### Página Home
 
@@ -322,6 +334,78 @@ Por último, la única función que contiene la pantalla:
 
 `handleLogin`: Esta función se ejecuta cuando el usuario hace clic en el botón de inicio de sesión. Envía un mensaje al proceso principal a través de ipcRenderer para autenticar al usuario utilizando el nombre de usuario y la contraseña almacenados en los estados username y password. Luego, cuando se recibe una respuesta del proceso principal, si la autenticación es exitosa, se redirige al usuario a la página de resumen (/overview), de lo contrario, se establece el estado snackbarOpen en true para mostrar la notificación de error.
 
+#### Página Overview
+
+Se define en `overview.tsx`. Muestra una vista general de los datos.
+
+AppStrings: Este objeto se importa desde el archivo '../lib/strings' y contiene cadenas de texto utilizadas en la página. Estas cadenas pueden incluir títulos, etiquetas o cualquier otro texto que se muestre en la página.
+
+`Head`: Este componente se importa desde 'next/head' y se utiliza para gestionar los elementos <head> del documento HTML generado para esta página. En este caso, se establece el título de la página utilizando el valor de AppStrings.overviewTitle. También se agrega un enlace a una hoja de estilos externa para cargar los iconos de Material-UI desde Google Fonts.
+
+`ResponsiveAppBar`: Este componente se importa desde '../components/ResponsiveAppBar' y representa la barra de navegación responsive de la aplicación. Proporciona una barra de navegación con opciones para navegar entre las diferentes secciones de la aplicación.
+
+`Root`: Este es un componente estilizado utilizando la función styled de Material-UI (@mui/material). Se utiliza para envolver el contenido principal de la página y aplicar estilos específicos. En este caso, se centra el contenido y se agrega un relleno utilizando el tema (theme) proporcionado por Material-UI.
+
+`TabContainer`: Este componente se importa desde '../components/TabContainer' y representa el contenedor de pestañas en la página de resumen. Proporciona una interfaz de pestañas para mostrar diferentes secciones o vistas de la aplicación.
+
+La página de la overview no cuenta con ningún estado, dado que ser'an sus componentes quienes aportarán la funcionalidad en sí a la propia página.
+
+#### Componente InfoSnackbar
+
+Utiliza los componentes `Snackbar`, `Alert` y `AlertTitle` de Material-UI para renderizar la notificación. Cuando `openState` es `true`, el Snackbar se muestra durante un período de tiempo determinado (`autoHideDuration` de 3000 ms) y luego se cierra automáticamente. También se puede cerrar manualmente haciendo clic en el botón de cierre en la esquina superior derecha del Snackbar. El estado `openState` y la función `setOpenState` se utilizan para controlar la apertura y cierre del Snackbar.
+
+#### Componente InitDialog
+
+Emplea el hook `useEffect` para enviar una solicitud al proceso principal (`ipcRenderer`) para obtener los registros de usuario de la base de datos. Si no se encuentran registros de usuario, se establece el estado `initDialogOpen` en `true` para abrir el diálogo de inicialización.
+
+`useEffect` cobra mucha importancia a lo largo de la aplicación, como se verá posteriormente, dado que nos permite indicar a React que no debe volver a ejecutar el código que contiene en caso de que deba volver a renderizar el contenido de ese componente. En este caso, por ejemplo, no se desearía enviar una solicitud a la base de datos para que compruebe si existe un usuario cada vez que cambie la visibilidad del dialogo. Para evitarlo, se contiene todo el código relacionado con esa query dentro del hook.
+
+Dentro del diálogo, se muestra un título, un texto descriptivo y los campos de entrada requeridos. Para cada campo, se utiliza un componente `TextField` de Material-UI. Se utiliza un mapeo del array `fields` para generar dinámicamente los campos de texto. Cada campo tiene un estado de error asociado (`error`) que se establece en `true` si el campo está vacío. Cuando se realiza un cambio en los campos, se ejecuta la función `validateContent` que valida y actualiza el estado de error y la validación correspondiente en el objeto `validations`. Además, se actualiza el estado `cleared` para habilitar o deshabilitar el botón de continuación.
+
+Cuando se hace clic en el botón de continuación (`handleInit`), se envía una solicitud al proceso principal para crear un nuevo usuario en la base de datos. Si la creación del usuario es exitosa, se cierra el diálogo de inicialización estableciendo `initDialogOpen` en `false`. En caso de error, se puede agregar una lógica para mostrar un mensaje de error al usuario.
+
+#### Componente Link
+
+Es un componente relativamente simple. Proporciona opciones de personalización (`naked`, en caso de que no se quiera aplicar el estilo de Material UI), y permite redirigir al usuario a otra página empleando el sistema de enrutamiento de next.js (`useRouter`).
+
+#### Componente RegistryPreview
+
+Se encarga de obtener y mostrar una vista previa de un registro específico de una tabla en la base de datos.
+
+El componente utiliza el hook `useEffect` explicado anteriormente para enviar una solicitud a través del `ipcRenderer` para obtener el registro correspondiente a partir de un valor de clave externa (`fkval`). La solicitud se realiza utilizando los mensajes `mesg-db-get-fk-table` y `mesg-db-get-registry` para obtener información relacionada de la base de datos.
+
+Una vez que se recibe la respuesta del servidor de la base de datos a través de `ipcRenderer`, el registro se almacena en el estado local del componente utilizando el hook `useState` y la función `setRegistry`. El estado del registro se actualiza cuando cambian las dependencias `fk`, `fkval` y `originTab`.
+
+El componente renderiza un contenedor `PreviewContainer` que muestra el registro obtenido. Utiliza un bucle `map` en `Object.keys(registry)` para iterar sobre las claves del registro y mostrar cada clave y su valor correspondiente en un componente `Box`.
+
+En resumen, este componente se encarga de obtener y mostrar una vista previa de un registro específico de la base de datos. Mejora la navegación y la experiencia del usuario al proporcionar información relevante de un registro relacionado.
+
+#### Componente ResponsiveAppBar
+
+Este componente se basa en un ejemplo público de MUI y tiene varias características y funcionalidades.
+
+La barra de navegación consiste en una AppBar de MUI que se adhiere en la parte superior de la pantalla. Contiene un logotipo de la aplicación, un menú desplegable para opciones de configuración de la aplicación y un menú desplegable para opciones de usuario.
+
+El componente utiliza los hooks de estado useState para controlar el estado de los elementos desplegables (anchorElNav, anchorElUser) y el estado del diálogo de creación de usuario (usrDialogOpen).
+
+El componente también define dos funciones internas: parseNavActionMenu y parseUserActionMenu. Estas funciones se encargan de manejar las acciones del menú desplegable de navegación y del menú desplegable de usuario respectivamente. Dependiendo de la acción seleccionada, se realiza una tarea específica, como abrir un diálogo de creación de usuario o navegar a una página diferente.
+
+El componente contiene el diálogo UserCreationDialog que se abre cuando se selecciona la opción "Create DB user" en el menú de navegación. Este diálogo muestra campos de texto para ingresar un correo electrónico y una contraseña, y utiliza ipcRenderer para enviar una solicitud a través de mesg-db-create-user y manejar la respuesta a través de reply-db-create-user. Si la operación tiene éxito, el diálogo se cierra, de lo contrario, se muestra un mensaje de error (a implementar).
+
+El componente renderiza los elementos de la barra de navegación, incluyendo el logotipo de la aplicación, los elementos de configuración de la aplicación, y el avatar de usuario (no se puede cambiar, dado que no llegó a ser implementado el almacenamiento de imágenes).
+
+#### Componente TabContainer
+
+Se trata de uno de los componentes más importantes de toda la aplicación, ya que permite mostrar y manipular datos de una base de datos en forma de tablas. Es el que se utiliza como hijo en la página de Overview. El componente consta de varios subcomponentes, como `TabsSelector`, `DataDisplay`, `DataControlButtons`, `AdditionDialog` y `DeletionDialog`.
+
+El estado del componente `TabContainer` incluye las siguientes variables: `tabValue`, que representa el índice de la pestaña activa; `tabs`, que almacena las tablas de la base de datos; `tabFields`, que contiene los campos de la tabla seleccionada; y `rows`, que guarda las filas de la tabla seleccionada.
+
+El componente `TabsSelector` renderiza las pestañas basadas en el estado `tabs`. Cada pestaña representa una tabla de la base de datos y se activa al hacer clic en ella. Al cambiar la pestaña, se actualiza el estado `tabValue` y se dispara la actualización de los campos y las filas correspondientes.
+
+El componente `DataDisplay` muestra las filas y columnas de la tabla seleccionada utilizando el componente `DataGrid` de Material-UI. La configuración de las columnas se basa en el estado `tabFields`. Además, el componente permite editar los valores de las celdas y realizar actualizaciones en la base de datos a través de las solicitudes enviadas al servidor.
+
+El componente `DataControlButtons` muestra los botones de agregar y eliminar. Al hacer clic en el botón "Agregar", se abre el diálogo `AdditionDialog`, que muestra los campos de la tabla seleccionada y permite ingresar nuevos valores para agregar una fila a la base de datos. Al hacer clic en el botón "Eliminar", se muestra el diálogo `DeletionDialog`, que solicita la confirmación para eliminar las filas seleccionadas.
+
 ### Costes de desarrollo
 
 La aplicación está siendo desarrollada para poder ser adaptada a las necesidades de un cliente cualquiera, de modo que con apenas aplicar un tema nuevo y extender clases/funciones existentes pueda ajustarse a los requerimientos de un nuevo usuario.
@@ -338,6 +422,34 @@ Docker: Hemos utilizado Docker para facilitar el proceso de desarrollo, pruebas 
 Al utilizar Docker, hemos creado imágenes de contenedor que incluyen todas las dependencias necesarias para ejecutar la aplicación de manera confiable. Esto nos permite crear un entorno de desarrollo coherente para todo el equipo y garantiza que cada miembro tenga acceso a la misma configuración del entorno.
 
 Además, Docker nos ha permitido realizar pruebas fácilmente en diferentes configuraciones y versiones del sistema operativo, lo que nos ayuda a garantizar que la aplicación sea compatible con diferentes entornos de implementación.
+
+
+## Resultados y validación
+
+Para el desarrollo del proyecto, se desea seguir una metodología de trabajo similar a Scrum. 
+Esto significa que constantemente habrá una validación del trabajo realizado en cada sprint/milestone con respecto a lo planteado en la descripción de la misma.
+De este modo, se garantizará que todas las propuestas sean realistas, y no corran riesgo de posponerse de forma indefinida ni de dejar al proyecto en un estado de "[Development Hell](https://es.wikipedia.org/wiki/Infierno_del_desarrollo)".
+
+Dado que la aplicación está pensada para ser expansible, se deberá asegurar que el proyecto puede servir como una base fiable y robusta.
+
+Gracias al tipado estático que provee TypeScript con las extensiones de linting, se pueden encontrar y evitar muchos errores relacionados con tipos de datos que de otro modo serían únicamente identificables en tiempo de ejecución en JavaScript.
+
+Al usar un framework declarativo basado en React como Next.js, se minimiza la posibilidad de errores, dado que gran parte del desarrollo de la interfaz se ha delegado a dicha librería.
+
+Para probar la correcta funcionalidad de todos los métodos back-end de la aplicación, como la escritura y lectura de datos y de preferencias de usuario, se contempla la posibilidad de emplear el framework de unit testing provisto nativamente por Electron.
+
+Por último, para asegurar el rendimiento correcto de la aplicación, se hará uso de las herramientas de depuración incluidas en la rutina de Chromium embebida dentro de Electron, de modo que se pueda investigar problemas en la ejecución del programa, tales como tiempos de carga y renderizado en distintos dispositivos, entre otros.
+
+***
+
+_Ejemplo: Ventana de depuración de tiempos de ejecución en Chromium_
+![image](https://github.com/alexaib2002/dam2-final-project/assets/66980937/d46db192-2db4-42f8-9864-e170e9a1d0dc)
+
+***
+
+Los resultados de las pruebas serán adjuntos en la entrega final del proyecto. 
+
+## Descripción del entorno de pruebas de la aplicación
 
 ### Archivo docker-compose.yml
 
@@ -450,31 +562,6 @@ _Instancia_
 ![image](https://github.com/Kaiscer/guacamole/assets/91572439/8ee3bd14-e6c1-4d7c-9733-ef7b8d4752bb)
 
 ![image](https://github.com/Kaiscer/guacamole/assets/91572439/5f2d7f81-14f0-413f-bf7b-397047c9a013)
-
-## Resultados y validación
-
-Para el desarrollo del proyecto, se desea seguir una metodología de trabajo similar a Scrum. 
-Esto significa que constantemente habrá una validación del trabajo realizado en cada sprint/milestone con respecto a lo planteado en la descripción de la misma.
-De este modo, se garantizará que todas las propuestas sean realistas, y no corran riesgo de posponerse de forma indefinida ni de dejar al proyecto en un estado de "[Development Hell](https://es.wikipedia.org/wiki/Infierno_del_desarrollo)".
-
-Dado que la aplicación está pensada para ser expansible, se deberá asegurar que el proyecto puede servir como una base fiable y robusta.
-
-Gracias al tipado estático que provee TypeScript con las extensiones de linting, se pueden encontrar y evitar muchos errores relacionados con tipos de datos que de otro modo serían únicamente identificables en tiempo de ejecución en JavaScript.
-
-Al usar un framework declarativo basado en React como Next.js, se minimiza la posibilidad de errores, dado que gran parte del desarrollo de la interfaz se ha delegado a dicha librería.
-
-Para probar la correcta funcionalidad de todos los métodos back-end de la aplicación, como la escritura y lectura de datos y de preferencias de usuario, se contempla la posibilidad de emplear el framework de unit testing provisto nativamente por Electron.
-
-Por último, para asegurar el rendimiento correcto de la aplicación, se hará uso de las herramientas de depuración incluidas en la rutina de Chromium embebida dentro de Electron, de modo que se pueda investigar problemas en la ejecución del programa, tales como tiempos de carga y renderizado en distintos dispositivos, entre otros.
-
-***
-
-_Ejemplo: Ventana de depuración de tiempos de ejecución en Chromium_
-![image](https://github.com/alexaib2002/dam2-final-project/assets/66980937/d46db192-2db4-42f8-9864-e170e9a1d0dc)
-
-***
-
-Los resultados de las pruebas serán adjuntos en la entrega final del proyecto. 
 
 ## Página web de DataWorks
 
