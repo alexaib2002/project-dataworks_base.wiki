@@ -226,6 +226,134 @@ Dicho esto, es difícil estimar los costes que deberían ser cargados a un clien
 
 Dado que tanto las dependencias del software como las herramientas que serán necesarias para trabajar en el proyecto no están restringidas por licencias de pago, el coste inicial para trabajar en el proyecto será cero. Asimismo, dado que el software se ejecutará de forma local y no requerirá ningún servidor, no se estima ningún coste de mantenimiento a corto, medio y largo plazo.
 
+Para el desarrollo y las pruebas de este proyecto, hemos utilizado Docker y Apache Guacamole como parte de nuestras herramientas y tecnologías. A continuación, se presenta una descripción de su uso:
+
+Docker: Hemos utilizado Docker para facilitar el proceso de desarrollo, pruebas y despliegue de la aplicación. Docker es una plataforma de contenedores que nos permite empaquetar la aplicación y sus dependencias en un entorno aislado y portátil. Esto nos brinda la flexibilidad de ejecutar la aplicación de manera consistente en diferentes entornos, lo que simplifica la configuración y evita problemas de compatibilidad.
+Al utilizar Docker, hemos creado imágenes de contenedor que incluyen todas las dependencias necesarias para ejecutar la aplicación de manera confiable. Esto nos permite crear un entorno de desarrollo coherente para todo el equipo y garantiza que cada miembro tenga acceso a la misma configuración del entorno.
+
+Además, Docker nos ha permitido realizar pruebas fácilmente en diferentes configuraciones y versiones del sistema operativo, lo que nos ayuda a garantizar que la aplicación sea compatible con diferentes entornos de implementación.
+
+Apache Guacamole: Hemos utilizado Apache Guacamole como una solución de acceso remoto para facilitar el desarrollo y las pruebas de la aplicación. Apache Guacamole es un cliente de escritorio remoto basado en web que nos permite acceder a las aplicaciones y recursos del proyecto de forma remota a través de un navegador web.
+Al utilizar Guacamole, hemos podido acceder de manera segura a las instancias de contenedor de Docker donde se ejecuta la aplicación. Esto nos ha brindado la capacidad de realizar pruebas exhaustivas, depurar problemas y garantizar un acceso fácil y seguro a la aplicación para todo el equipo de desarrollo.
+
+### Archivo docker-compose.yml
+
+El archivo `docker-compose.yml` es un archivo de configuración utilizado por Docker Compose para definir y administrar servicios y redes de contenedores. 
+En este caso, el archivo contiene la configuración para implementar un entorno de Guacamole, un cliente de escritorio remoto basado en web.
+
+### Versión
+
+La versión de Docker Compose especificada en este archivo es `3.8`.
+
+### Redes
+
+La sección `networks` define la red utilizada por los servicios.
+
+- `data_network`: Define una red de tipo `bridge` llamada `data_network` que se utilizará para conectar los contenedores de los servicios.
+
+### Servicios
+
+La sección `services` define los servicios y sus configuraciones.
+
+#### Servicio 'guacd'
+
+El servicio `guacd` utiliza la imagen `guacamole/guacd`, que proporciona el demonio de Guacamole. Este servicio permite la comunicación entre el cliente de Guacamole y los servidores de escritorio remoto.
+
+- `container_name`: Especifica el nombre del contenedor como "guacd".
+- `image`: Especifica la imagen utilizada para el contenedor.
+- `networks`: Asigna el servicio a la red `data_network`.
+- `ports`: Mapea el puerto `4822` del host al puerto `4822` del contenedor.
+- `restart`: Configura el servicio para reiniciarse automáticamente.
+- `volumes`: Monta los directorios locales `./drive` y `./record` dentro del contenedor.
+
+#### Servicio 'postgres'
+
+El servicio `postgres` utiliza la imagen `postgres` para ejecutar una base de datos PostgreSQL.
+
+- `container_name`: Especifica el nombre del contenedor como "postgres".
+- `image`: Especifica la imagen utilizada para el contenedor.
+- `networks`: Asigna el servicio a la red `data_network`.
+- `restart`: Configura el servicio para reiniciarse automáticamente.
+- `environment`: Establece variables de entorno para configurar la base de datos PostgreSQL, incluyendo el nombre de usuario, contraseña y base de datos.
+- `volumes`: Monta los directorios locales `./init` y `./data` dentro del contenedor.
+
+#### Servicio 'guacamole'
+
+El servicio `guacamole` utiliza la imagen `guacamole/guacamole`, que proporciona la interfaz web de Guacamole.
+
+- `container_name`: Especifica el nombre del contenedor como "guacamole".
+- `image`: Especifica la imagen utilizada para el contenedor.
+- `networks`: Asigna el servicio a la red `data_network`.
+- `restart`: Configura el servicio para reiniciarse automáticamente.
+- `ports`: Mapea el puerto `8080` del host al puerto `8080` del contenedor.
+- `links`: Establece una relación de dependencia con el servicio `guacd`.
+- `environment`: Establece variables de entorno para configurar la conexión con el servicio `guacd` y la base de datos PostgreSQL.
+- `depends_on`: Establece una dependencia con los servicios `guacd` y `postgres`.
+
+#### Servicio 'nginx' (opcional)
+
+El servicio `nginx` utiliza la imagen `nginx` para configurar un servidor web Nginx como proxy inverso para Guacamole.
+
+- `container_name`: Especifica el nombre del contenedor como "nginx_guacamole".
+-
+
+ `restart`: Configura el servicio para reiniciarse automáticamente.
+- `image`: Especifica la imagen utilizada para el contenedor.
+- `volumes`: Monta los directorios locales `./nginx/templates`, `./nginx/ssl/self.cert` y `./nginx/ssl/self-ssl.key` dentro del contenedor.
+- `ports`: Mapea los puertos `443` y `80` del host al contenedor.
+- `links`: Establece una relación de dependencia con el servicio `guacamole`.
+- `networks`: Asigna el servicio a la red `data_network`.
+
+#### Servicio 'debianVNC'
+
+El servicio `debianVNC` utiliza la imagen `alexaib/debian-vnc` para ejecutar un contenedor con un servidor VNC basado en Debian.
+
+- `container_name`: Especifica el nombre del contenedor como "debianVNC".
+- `image`: Especifica la imagen utilizada para el contenedor.
+- `networks`: Asigna el servicio a la red `data_network`.
+- `environment`: Establece variables de entorno para configurar el servidor VNC.
+- `command`: Especifica el comando que se ejecutará en el contenedor.
+- `ports`: Mapea el puerto `5901` del host al puerto `5901` del contenedor.
+- `restart`: Configura el servicio para reiniciarse automáticamente.
+- `volumes`: Monta los directorios locales `./drive` y `./record` dentro del contenedor.
+
+Para desarrollar el entorno de prueba usamos Apache Guacamole lo cual
+implica la implementación y configuración de esta herramienta de acceso remoto 
+de código abierto en un entorno de red. Apache Guacamole se utiliza 
+para permitir a los usuarios acceder de forma segura a escritorios 
+y aplicaciones remotas a través de un navegador web estándar, 
+sin necesidad de instalar software adicional en sus dispositivos.
+
+El despliegue de Apache Guacamole implica varios pasos. En primer lugar, 
+se requiere un servidor donde se ejecutará la aplicación. Este servidor debe 
+tener los requisitos de hardware y software adecuados para soportar el tráfico 
+y la carga de trabajo esperada. Luego, se instala y configura el servidor de 
+Guacamole, siguiendo las instrucciones proporcionadas en la documentación 
+oficial.
+
+Después de la configuración del servidor, se procede a configurar los 
+recursos remotos a los que los usuarios podrán acceder. 
+Esto puede incluir escritorios virtuales, servidores de aplicaciones o 
+cualquier otro recurso remoto compatible. Cada recurso se 
+configura individualmente en Guacamole, especificando los detalles de 
+conexión necesarios, como direcciones IP, puertos y credenciales de acceso.
+
+Una vez que los recursos remotos están configurados, se pueden crear conexiones 
+y grupos de conexiones en Guacamole para organizar y gestionar el acceso 
+de los usuarios. Se pueden establecer políticas de acceso y 
+permisos para controlar quién puede acceder a qué recursos.
+
+Finalmente, los usuarios pueden acceder a los recursos remotos a través de un 
+navegador web utilizando la interfaz web de Guacamole. Desde allí, 
+pueden iniciar sesiones y trabajar con los escritorios o aplicaciones 
+remotas como si estuvieran utilizando localmente.
+
+En resumen, un despliegue de Apache Guacamole implica instalar y 
+configurar el servidor de Guacamole, configurar los recursos remotos y 
+establecer políticas de acceso. Esto permite a los usuarios acceder de forma 
+segura a escritorios y aplicaciones remotas a través de un navegador web.
+
+
 ## Resultados y validación
 
 Para el desarrollo del proyecto, se desea seguir una metodología de trabajo similar a Scrum. 
