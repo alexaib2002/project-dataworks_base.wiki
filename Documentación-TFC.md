@@ -251,7 +251,7 @@ _Ejemplo: Ventana de depuración de tiempos de ejecución en Chromium_
 
 Los resultados de las pruebas serán adjuntos en la entrega final del proyecto. 
 
-## Documentación de la página web de DataWorks
+## Página web de DataWorks
 
 ### Acerca de la página:
 
