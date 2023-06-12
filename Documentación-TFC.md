@@ -11,7 +11,7 @@ impondrá el utilizar una aplicación cerrada para conectarla con aplicaciones d
 ## Motivación
 La meta de este proyecto es satisfacer esta necesidad, dotando a los usuarios con una interfaz
 de usuario sencilla y extensible, basada en tecnologías web. De este modo, se conseguirá una
-aplicación multiplataforma, fácilmente expansible, que permita al usuario ajustarla a sus
+aplicación base, sobre la que construir aplicaciones multiplataforma y fácilmente expansibles, que permita al usuario ajustarla a sus
 necesidades específicas, sin aumentar la complejidad más allá de lo necesario.
 
 ## Objetivos
@@ -37,9 +37,11 @@ listados anteriormente.
 
 # Desarrollo de la práctica
 
-## Especificaciones
+## Material y especificaciones
 
-Con estos objetivos en cuenta, se propone el uso de la tecnología Electron. De este modo, se
+Con estos objetivos en cuenta, se propone el uso de la tecnología Electron. Electron permite embeber una aplicación web en un binario nativo de Chromium, logrando desarrollar con tecnologías web aplicaciones de escritorio.
+
+De este modo, se
 conseguirá hacer una base de código uniforme para todas las plataformas, en JavaScript (o
 TypeScript), y de forma similar, una forma estándar de crear interfaces de usuario, provista con
 HTML y hojas de estilo CSS.
@@ -48,7 +50,7 @@ Electron se basa en una aplicación multiproceso, fomentando el patrón de desar
 descrita por dos procesos principales:
 
 * Main, basado en el framework node.js, actuará como el backend de la
-aplicación (ej: Escritura en sistema de archivos, consultas a la BD).
+aplicación (ej: Escritura en sistema de archivos, consultas a la BD). Por este motivo, se trata del proceso más vulnerable, y por ello debe ser protegido del código que ejecuta `renderer`. Se detallará más adelante como interactuan estos procesos.
 
 * Renderer, similar a un script de una página web. Permitirá dotar de dinamismo a
 la página web, con animaciones, interacciones en tiempo real con el usuario, entre otras
@@ -70,6 +72,18 @@ El framework seleccionado para realizar la interfaz gráfica será next.js, basa
 una librería que destaca por su simplicidad y amplio soporte en la comunidad. Soportado por
 la plataforma Vercel, permite crear interfaces gráficas basadas en tecnologías web rápidamente.
 
+React se basa en un sistema de estados. Un cambio en un estado genera una petición de renderizado en el componente en el que se creó dicho estado, y en todos sus hijos.
+
+Al igual, React se basa en un paradigma de programación distinto a la programación imperativa (como la que encontraríamos en Java); la programación declarativa. En esta modalidad, el desarrollador no indica CÓMO se realiza una acción, sino QUÉ acción sucederá. La implementación la realizará el toolkit, o en su defecto el programador, pero de forma separada al fichero de definición de la interfaz gráfica (TSX).
+
+TSX es un formato que mezcla TypeScript con XML, y permite generar interfaces gráficas con una estructura muy similar a HTML.
+
+next.js es una libraría que envuelve React, y permite simplificar, entre otras cosas, el enrutamiento de las páginas en el servidor o proceso main (mediante un sistema virtual de páginas web, a las que se puede acceder con la ruta `/mipagina`), sin tener que cambiar físicamente la URL del navegador.
+
+A su vez, se empleará MaterialUI, librería gráfica para React basada en las especificaciones Material Design de Google. Aportará widgets y componentes complejos que se podrán usar en la aplicación, a parte de un estilo minimalista y adaptativo a cualquier pantalla.
+
+Un ejemplo de React: Un dialogo modal de bienvenida (componente), y si es visible o no (estado). Un cambio en el estado visible dispararía un redibujado del componente, de modo que sea visible o invisible.
+
 Como base para la aplicación, se utilizará el proyecto de código abierto **nextron**, que permite
 embeber una aplicación basada en next.js dentro de un entorno Electron.
 
@@ -84,6 +98,8 @@ SQLite: https://sqlite.org/index.html
 next.js: https://nextjs.org/
 
 Nextron: https://github.com/saltyshiomix/nextron
+
+MaterialUI: https://mui.com/
 
 ## Planificación
 
@@ -215,6 +231,96 @@ El proyecto contendrá los siguientes paquetes:
 ├── react@18.2.0
 └── typescript@4.9.5
 ```
+
+## Descripción técnica de la aplicación
+
+En esta sección, se expondrá una visión técnica del funcionamiento de cada componente de la aplicación, con el objetivo de ilustrar a grandes rasgos como interactúan los distintos procesos durante el ciclo de vida de la misma.
+
+La aplicación se divide en los siguientes directorios:
+
+- **app**: Contiene una compilación a javascript y HTML de los ficheros del proyecto; se genera en base al código fuente de la aplicación. Es ignorada por el sistema de control de versiones.
+
+- **db**: Contiene una definición de las tablas que usará la aplicación final (es decir, las tablas exclusivas de la aplicación, no del sistema). Contiene dos subdirectorios, `data` y `tables`, para indicar los scripts de inicialización de datos y los scripts de definición de las tablas de la BD, respectivamente.
+
+- **main**: Contiene el código fuente del backend de la aplicación, es decir, del proceso `main` de Electron. Entre otras funciones, se encarga realizar las operaciones que interactuen con el sistema de ficheros del sistema, como la creación de la BD, consulta y modificación de registros, entre otros. Al igual, se encarga de generar la ventana de la aplicación. El lenguaje empleado es TypeScript.
+
+- **renderer**: Contiene el código fuente del frontend de la aplicación, del proceso `renderer`. Contiene las páginas web de la aplicación (en el subdirectorio `pages`), así como los componentes reutilizables entre las mismas (`components`), librerías (`lib`), recursos exclusivos de las páginas (`public`) y los estilos globales que sobrescriben a la librería gráfica (`styles`).
+
+- **resources**: Contiene recursos adicionales para la aplicación, como archivos de iconos, imágenes, archivos de configuración, plantillas HTML, etc. Estos recursos se utilizan durante la ejecución de la aplicación y se pueden acceder desde el código del proceso principal o desde el proceso de renderizado de la página web.
+
+**node_modules**: Se crea automáticamente cuando se instalan las dependencias del proyecto a través de herramientas de gestión de paquetes como npm (Node Package Manager) o Yarn. Contiene todas las dependencias de la aplicación, incluyendo React, Next.js, Material UI y cualquier otro paquete de terceros utilizados en el proyecto.
+
+**dist**: Contiene los archivos generados después de compilar y empaquetar la aplicación para su distribución. Aquí se encuentran los archivos ejecutables de la aplicación, junto con otros recursos necesarios para su ejecución, como archivos de configuración o recursos adicionales. Este directorio no se incluye en el control de versiones y se genera como parte del proceso de construcción o empaquetado de la aplicación.
+
+Centrandose en la funcionalidad que aporta cada fichero, se encontraría lo siguiente:
+
+### Proceso MAIN
+
+Su fichero principal es `background.ts`. Se ejecuta en segundo plano, y tal y como se describió anteriormente, es el fichero principal del proceso `main`. Contiene una serie de escuchadores, los cuáles ejecutarán una función lambda ante un cambio en la aplicación. A este cambio se le conoce como *señal*, y es la forma principal que tienen `main` y `renderer` de comunicarse.
+
+A continuación, se detallará en profundidad `background.ts`:
+
+Importa los módulos app e ipcMain de Electron, así como las funciones createWindow y dbManager del archivo helpers. También importa el módulo serve de electron-serve.
+
+`isProd`: Es una variable booleana que indica si la aplicación se ejecuta en modo de producción (true) o en modo de desarrollo (false), basado en la variable de entorno NODE_ENV.
+
+`closeApp`: Es una función que cierra la base de datos (dbManager.closeDb()) y sale de la aplicación (app.quit()).
+
+`Serve`: Si la aplicación se está ejecutando en modo de producción, utiliza el módulo serve para servir los archivos estáticos en el directorio app. Permite optimizar el acceso a las páginas en el modo de producción, ya que no deberán ser compiladas dinámicamente, como sucede en modo desarrollador.
+
+`app.setPath`: Si la aplicación se está ejecutando en modo de desarrollo, establece la ruta del directorio de datos de usuario (userData) agregando el texto "(development)" al final. Esto ayuda a distinguir entre el entorno de desarrollo y el de producción, y a determinar la visibilidad de elementos como la consola de desarrollo.
+
+`createWindow`: Crea una nueva ventana de Electron con la configuración proporcionada (ancho: 1000, alto: 600) y almacena la referencia en la variable mainWindow.
+
+`mainWindow.loadURL`: Carga la URL de la aplicación en la ventana principal. En modo de producción, carga `app://./home.html`, mientras que en modo de desarrollo carga `http://localhost:${port}/home`. También muestra las herramientas de desarrollo de Electron si está en modo de desarrollo (mainWindow.webContents.openDevTools()).
+
+`app.whenReady().then()`: Una vez que Electron está listo, inicializa la base de datos (`dbManager.initDb()`) y muestra un mensaje en la consola si la conexión a la base de datos fue exitosa.
+
+`ipcMain.on`: Define diferentes escuchadores de eventos (ipcMain.on) para manejar la comunicación entre el proceso principal y los procesos de representación de Electron. Estos eventos están relacionados con operaciones en la base de datos, como autenticación de usuarios, consultas de tablas y registros, inserción y actualización de registros, entre otros.
+
+`app.on('window-all-closed', closeApp)`: Cuando todas las ventanas de la aplicación se cierran, llama a la función closeApp para cerrar la base de datos y salir de la aplicación.
+
+Igualmente, se cuenta con una serie de scripts de ayuda (helpers) que permiten simplificar el proceso principal:
+
+- `create-window.ts`. Crea y configura una ventana de navegador en Electron. Utiliza la biblioteca `electron-store` para almacenar y restaurar el estado de la ventana, incluyendo su posición y tamaño. También se encarga de garantizar que la ventana sea visible en al menos uno de los monitores disponibles. Además, configura las opciones de la ventana, como las preferencias de web, el tamaño mínimo y la altura mínima, y elimina el menú de la aplicación.
+
+- `db-manager.ts` proporciona una capa de abstracción para facilitar la gestión de la base de datos. Permite almacenar y consultar datos, así como ejecutar scripts SQL y realizar operaciones CRUD en tablas específicas. La función executeSQLDir ejecuta scripts SQL en un directorio especificado, initSystemStruct inicializa las tablas del sistema, initAppStruct inicializa las tablas de la aplicación, y initAppData inicializa los datos de la aplicación. También incluye funciones para obtener la lista de tablas, obtener información de columnas, obtener registros, obtener información de claves externas, insertar registros, y actualizar registros en la base de datos.
+
+- `index.ts` exporta a los dos módulos citados anteriormente a `background.ts`.
+
+### Proceso RENDERER
+
+#### Página Home
+
+Se define en `home.tsx`. La página principal representa la pantalla inicial de la aplicación. Los usuarios son recibidos y se les brinda la opción de iniciar sesión. Si la base de datos está vacía, se les pedirá a los usuarios que inicialicen la base de datos proporcionando un nombre de usuario y una contraseña.
+
+La página principal está compuesta por los siguientes componentes y características principales:
+
+El componente Root representa el contenedor principal de la página y se aplica un estilo centrado, para captar más fácilmente la atención del usuario.
+
+El componente LoginDialog es un diálogo emergente que se muestra cuando el usuario hace clic en el botón de inicio de sesión. Permite al usuario ingresar su nombre de usuario y contraseña. Al enviar el formulario, se envía un mensaje al proceso principal a través de ipcRenderer para autenticar al usuario. Si la autenticación es exitosa, se redirige al usuario a la página de resumen (/overview), de lo contrario, se muestra una notificación de error.
+
+El componente InitDialog es otro diálogo emergente que se muestra si la base de datos está vacía. Pide al usuario que inicialice la base de datos proporcionando un nombre de usuario y una contraseña.
+
+El componente Head se utiliza para establecer el título de la ventana en la etiqueta <head>.
+
+Se muestra el nombre de la aplicación y un subtítulo utilizando el componente Typography, así como el logotipo de la aplicación dentro de un contenedor Box con estilos específicos.
+
+En la parte inferior de la página, se encuentra un enlace que redirige a los usuarios a la página "Acerca de" de la aplicación. Al hacer clic en el enlace, se abre el enlace externo en el navegador predeterminado del usuario.
+Por último, se muestra un botón de inicio de sesión que abre el diálogo LoginDialog al hacer clic en él.
+
+
+Tal y como se había descrito durante la introducción, React se basa en componentes y en aportarles estados para dotarles de funcionalidad. La pantalla Home cuenta con los siguientes estados para los componentes anteriormente descritos:
+
+`loginDialogOpen`: Este estado se utiliza para controlar si el diálogo de inicio de sesión está abierto o cerrado. Se inicializa con el valor false utilizando el hook useState, y luego se actualiza mediante la función setLoginDialogOpen cuando se hace clic en el botón de inicio de sesión.
+
+`username` y `password`: Estos estados se utilizan para almacenar los valores ingresados por el usuario en los campos de nombre de usuario y contraseña en el diálogo de inicio de sesión. Se inicializan con el valor 'none' utilizando el hook useState, y luego se actualizan mediante las funciones setUsername y setPassword respectivamente, cuando el usuario ingresa valores en los campos correspondientes.
+
+`snackbarOpen`: Este estado se utiliza para controlar si la notificación de error está abierta o cerrada. Se inicializa con el valor false utilizando el hook useState, y luego se actualiza mediante la función setSnackbarOpen cuando se recibe una respuesta del proceso principal después de intentar autenticar al usuario.
+
+Por último, la única función que contiene la pantalla:
+
+`handleLogin`: Esta función se ejecuta cuando el usuario hace clic en el botón de inicio de sesión. Envía un mensaje al proceso principal a través de ipcRenderer para autenticar al usuario utilizando el nombre de usuario y la contraseña almacenados en los estados username y password. Luego, cuando se recibe una respuesta del proceso principal, si la autenticación es exitosa, se redirige al usuario a la página de resumen (/overview), de lo contrario, se establece el estado snackbarOpen en true para mostrar la notificación de error.
 
 ### Costes de desarrollo
 
