@@ -251,6 +251,113 @@ _Ejemplo: Ventana de depuración de tiempos de ejecución en Chromium_
 
 Los resultados de las pruebas serán adjuntos en la entrega final del proyecto. 
 
+## Documentación de la página web de DataWorks
+
+### Acerca de la página:
+
+La página web de DataWorks es un sitio dedicado a promover y ofrecer nuestra aplicación. El sitio web utiliza HTML, CSS y JavaScript para crear una interfaz interactiva y receptiva.
+
+La página principal presenta un encabezado pegajoso con un logotipo y un menú de navegación que permite acceder a diferentes secciones del sitio, como "Home" (Inicio), "About" (Acerca de), "Download" (Descargar) y "Contact us" (Contáctanos).
+
+### Estructura HTML:
+La página web se divide en tres archivos HTML:
+
+- **index.html**: El archivo principal, aqui podremos encontrar un poco de información del proyecto, un formulario de contacto y un parte de reseñas.
+- **about.html**: Contiene información acerca del proyecto, así como capturas y información del equipo.
+- **contact.html**: Contiene un formulario de contacto.
+
+### Estilos CSS y SCSS
+
+- **style.css**: Archivo CSS principal que contiene estilos personalizados para la página web.
+- **style.scss**: Archivo SCSS que importa y compila todos los estilos SCSS.
+- **responsive.css**: Archivo CSS que se encarga del responsive.
+
+### Funcionalidad JavaScript
+
+- **script.js**: Archivo JavaScript principal que contiene la funcionalidad del formulario en la página web.
+
+### Framework Bootstrap
+
+- **bootstrap.css**: Archivo CSS de Bootstrap que proporciona estilos predefinidos para componentes y diseño responsivo.
+- **bootstrap.js**: Archivo JavaScript de Bootstrap que incluye funcionalidades adicionales, como el desplazamiento suave y la activación de los componentes.
+
+### Carpeta de imágenes
+
+- **img/**: Carpeta que contiene todas las imágenes utilizadas en la página web.
+
+### Otras carpetas y archivos
+
+- **docs/**: Carpeta que contiene documentacion de la página web, podrás encontrar este archivo.
+
+## Tecnologías utilizadas y su rol en esta página web:
+
+Las tecnologías utilizadas en esta página web (HTML, CSS, SCSS, JavaScript y Bootstrap) desempeñan roles específicos en el desarrollo y diseño de la página, brindando funcionalidad, estilos y una estructura coherente. Aquí tienes una descripción de por qué se utilizaron estas tecnologías:
+
+1. **HTML (HyperText Markup Language)**: Se utiliza como el lenguaje de marcado estándar para crear la estructura de la página web. HTML define los elementos y su organización, permitiendo la creación de secciones, encabezados, enlaces, formularios y otros elementos necesarios para construir la página.
+
+2. **CSS (Cascading Style Sheets)**: Se utiliza para aplicar estilos visuales a los elementos HTML. CSS permite controlar el diseño, colores, fuentes, márgenes y otros aspectos de presentación de la página web, asegurando una apariencia consistente y atractiva.
+
+3. **SCSS (Sassy CSS)**: Es una extensión de CSS que ofrece características adicionales y mejoras en la escritura de estilos. Se utiliza para modularizar y organizar los estilos CSS, facilitando su mantenimiento y reutilización en proyectos más grandes.
+
+4. **JavaScript**: Se utiliza para agregar funcionalidad interactiva y dinámica a la página web. En este caso, se utiliza JavaScript para validar y enviar el formulario de contacto, así como para agregar comportamientos adicionales como la navegación en el menú.
+
+5. **Bootstrap**: Es un framework CSS y JavaScript que proporciona componentes y estilos predefinidos para facilitar el diseño y la creación de páginas web responsivas. Bootstrap ofrece una serie de utilidades y clases que ayudan a crear un diseño fluido y adaptable, así como componentes como barras de navegación, botones y formularios que agilizan el desarrollo y aseguran una apariencia coherente en diferentes dispositivos.
+
+En resumen, estas tecnologías se utilizan en conjunto para construir y diseñar la página web de manera eficiente, brindando una estructura sólida, estilos atractivos y una funcionalidad interactiva. Cada una de estas tecnologías tiene su propósito y contribuye a la creación de una experiencia de usuario agradable y efectiva.
+
+## Despliegue de la página web:
+
+La página web ha sido desplegada en GitHub Pages, lo que significa que está disponible en Internet para que los usuarios puedan acceder a ella. GitHub Pages es un servicio de alojamiento web gratuito proporcionado por GitHub.
+
+Para acceder a la página web desplegada en GitHub Pages, se puede utilizar la siguiente URL: https://deveshaha.github.io/UE-DataWorks-Web/index.html
+
+### ¿Por qué Github Pages?
+
+Decidimos utilizar GitHub Pages para el despliegue de nuestra página web por varias razones. En primer lugar, es una opción gratuita y fácil de usar. Al estar integrado directamente con nuestra cuenta de GitHub, nos permite desplegar la página web sin complicaciones adicionales ni costos extras. Solo necesitamos tener un repositorio en GitHub y seguir unos simples pasos para activar GitHub Pages.
+
+Otra ventaja de GitHub Pages es su alta disponibilidad y rendimiento. Al desplegar nuestra página web en GitHub Pages, se distribuye a través de una red de servidores globales, lo que garantiza una carga rápida de la página y una experiencia confiable para nuestros usuarios, independientemente de su ubicación geográfica.
+
+En resumen, GitHub Pages es la elección ideal para nosotros debido a su facilidad de uso, integración con las herramientas de colaboración de GitHub, alta disponibilidad y rendimiento.
+
+## Conclusión:
+
+En conclusión, la página web de DataWorks utiliza una combinación de tecnologías como HTML, CSS, SCSS, JavaScript y Bootstrap para crear una interfaz interactiva y receptiva. Estas tecnologías desempeñan roles específicos en el desarrollo y diseño de la página, brindando funcionalidad, estilos y una estructura coherente.
+
+HTML se utiliza para crear la estructura de la página, CSS se encarga de aplicar estilos visuales, SCSS ofrece mejoras en la escritura de estilos, JavaScript agrega funcionalidad interactiva y dinámica, y Bootstrap proporciona componentes y estilos predefinidos para facilitar el diseño y la creación de páginas web responsivas.
+
+La página web ha sido desplegada en GitHub Pages debido a su facilidad de uso, integración con herramientas de colaboración de GitHub, alta disponibilidad y rendimiento. Esto permite a los usuarios acceder a la página de manera rápida y confiable.
+
+En conjunto, estas tecnologías y el despliegue en GitHub Pages permiten a DataWorks construir una página web eficiente, atractiva y con una experiencia de usuario agradable.
+
+# Capturas de la página web:
+
+![image](https://github.com/deveshaha/UE-DataWorks-Web/assets/78041745/d68274f3-839a-417d-aeeb-7389f7b793f5)
+_Página principal_
+
+![image](https://github.com/deveshaha/UE-DataWorks-Web/assets/78041745/679ceabe-99ad-4583-8c3e-48d750f29d41)
+_Página principal breve descripción_
+
+![image](https://github.com/deveshaha/UE-DataWorks-Web/assets/78041745/f96313fc-e904-4aff-9011-fff244e92420)
+_Página principal descripción_
+
+![image](https://github.com/deveshaha/UE-DataWorks-Web/assets/78041745/15a08a0f-2297-40ff-b413-fe53631d3c40)
+_Página principal formulario de contacto_
+
+![image](https://github.com/deveshaha/UE-DataWorks-Web/assets/78041745/e0eeb155-319b-4cea-8ff7-d266f48277c9)
+_Página principal reseñas_
+
+![image](https://github.com/deveshaha/UE-DataWorks-Web/assets/78041745/f0562ae1-115e-47e1-a1d6-418657e346ca)
+_Página Acerca de_
+
+![image](https://github.com/deveshaha/UE-DataWorks-Web/assets/78041745/ed93b4e4-af5f-4f1b-8549-33f057ebbe4c)
+_Página Acerca de: equipo_
+
+![image](https://github.com/deveshaha/UE-DataWorks-Web/assets/78041745/8fed5272-e767-4605-a243-0e5c74fcb0f3)
+_Página Acerca de: detalles tecnicos y capturas de pantalla_
+
+![image](https://github.com/deveshaha/UE-DataWorks-Web/assets/78041745/4e65073a-9f13-40a2-932e-60b23ccdf3d8)
+_Página Contacto_
+
 # Conclusiones
 
 ## Aportaciones:
