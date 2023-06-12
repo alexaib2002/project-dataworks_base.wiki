@@ -329,7 +329,7 @@ La página web ha sido desplegada en GitHub Pages debido a su facilidad de uso, 
 
 En conjunto, estas tecnologías y el despliegue en GitHub Pages permiten a DataWorks construir una página web eficiente, atractiva y con una experiencia de usuario agradable.
 
-# Capturas de la página web:
+## Capturas de la página web:
 
 ![image](https://github.com/deveshaha/UE-DataWorks-Web/assets/78041745/d68274f3-839a-417d-aeeb-7389f7b793f5)
 _Página principal_
