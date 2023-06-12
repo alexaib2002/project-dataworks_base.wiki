@@ -332,6 +332,11 @@ de los usuarios. Se pueden establecer políticas de acceso y permisos para contr
 Finalmente, los usuarios pueden acceder a los recursos remotos a través de un navegador web utilizando la interfaz web de Guacamole. Desde allí, 
 pueden iniciar sesiones y trabajar con los escritorios o aplicaciones remotas como si estuvieran utilizando localmente.
 
+## Capturas de pantalla de Apache Guacamole:
+
+
+![image](https://github.com/alexaib2002/project-dataworks_base/assets/91572439/aebfb58c-c870-4b38-8645-1aad9a992e64)
+_Página principal_
 
 ## Resultados y validación
 
