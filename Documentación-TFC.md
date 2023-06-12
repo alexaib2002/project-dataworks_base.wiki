@@ -556,31 +556,31 @@ En conjunto, estas tecnologías y el despliegue en GitHub Pages permiten a DataW
 
 ## Capturas de la página web:
 
-![image](https://github.com/deveshaha/UE-DataWorks-Web/assets/78041745/d68274f3-839a-417d-aeeb-7389f7b793f5)
+![image](https://github.com/alexaib2002/project-dataworks_base/assets/78041745/0f6d1913-fe78-49cc-98ca-1406321cc92b)
 _Página principal_
 
-![image](https://github.com/deveshaha/UE-DataWorks-Web/assets/78041745/679ceabe-99ad-4583-8c3e-48d750f29d41)
+![image](https://github.com/alexaib2002/project-dataworks_base/assets/78041745/4fe6393c-166a-4069-b8d1-dce93647ee5b)
 _Página principal breve descripción_
 
-![image](https://github.com/deveshaha/UE-DataWorks-Web/assets/78041745/f96313fc-e904-4aff-9011-fff244e92420)
+![image](https://github.com/alexaib2002/project-dataworks_base/assets/78041745/2f0dc80b-0c3e-43d0-b66c-e4a211d514bc)
 _Página principal descripción_
 
-![image](https://github.com/deveshaha/UE-DataWorks-Web/assets/78041745/15a08a0f-2297-40ff-b413-fe53631d3c40)
+![image](https://github.com/alexaib2002/project-dataworks_base/assets/78041745/72ff827a-c335-409f-9ecd-e63349b1dc33)
 _Página principal formulario de contacto_
 
-![image](https://github.com/deveshaha/UE-DataWorks-Web/assets/78041745/e0eeb155-319b-4cea-8ff7-d266f48277c9)
+![image](https://github.com/alexaib2002/project-dataworks_base/assets/78041745/509826de-7f70-4936-8bf4-93c25a0bbf74)
 _Página principal reseñas_
 
-![image](https://github.com/deveshaha/UE-DataWorks-Web/assets/78041745/f0562ae1-115e-47e1-a1d6-418657e346ca)
+![image](https://github.com/alexaib2002/project-dataworks_base/assets/78041745/c51b6feb-b2f7-4d5c-b27e-8d4dd8e274e7)
 _Página Acerca de_
 
-![image](https://github.com/deveshaha/UE-DataWorks-Web/assets/78041745/ed93b4e4-af5f-4f1b-8549-33f057ebbe4c)
+![image](https://github.com/alexaib2002/project-dataworks_base/assets/78041745/e604df30-bbe5-4c3f-b914-3cf35ad6d689)
 _Página Acerca de: equipo_
 
-![image](https://github.com/deveshaha/UE-DataWorks-Web/assets/78041745/8fed5272-e767-4605-a243-0e5c74fcb0f3)
+![image](https://github.com/alexaib2002/project-dataworks_base/assets/78041745/d1c8fe67-84d7-4a44-b6c4-a3fc398f0aa5)
 _Página Acerca de: detalles tecnicos y capturas de pantalla_
 
-![image](https://github.com/deveshaha/UE-DataWorks-Web/assets/78041745/4e65073a-9f13-40a2-932e-60b23ccdf3d8)
+![image](https://github.com/alexaib2002/project-dataworks_base/assets/78041745/1c6a24f3-cfbf-4f9a-8b04-cd7ce8187465)
 _Página Contacto_
 
 # Conclusiones
