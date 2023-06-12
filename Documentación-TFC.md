@@ -233,9 +233,6 @@ Al utilizar Docker, hemos creado imágenes de contenedor que incluyen todas las 
 
 Además, Docker nos ha permitido realizar pruebas fácilmente en diferentes configuraciones y versiones del sistema operativo, lo que nos ayuda a garantizar que la aplicación sea compatible con diferentes entornos de implementación.
 
-Apache Guacamole: Hemos utilizado Apache Guacamole como una solución de acceso remoto para facilitar el desarrollo y las pruebas de la aplicación. Apache Guacamole es un cliente de escritorio remoto basado en web que nos permite acceder a las aplicaciones y recursos del proyecto de forma remota a través de un navegador web.
-Al utilizar Guacamole, hemos podido acceder de manera segura a las instancias de contenedor de Docker donde se ejecuta la aplicación. Esto nos ha brindado la capacidad de realizar pruebas exhaustivas, depurar problemas y garantizar un acceso fácil y seguro a la aplicación para todo el equipo de desarrollo.
-
 ### Archivo docker-compose.yml
 
 El archivo `docker-compose.yml` es un archivo de configuración utilizado por Docker Compose para definir y administrar servicios y redes de contenedores. 
@@ -317,41 +314,23 @@ El servicio `debianVNC` utiliza la imagen `alexaib/debian-vnc` para ejecutar un 
 - `restart`: Configura el servicio para reiniciarse automáticamente.
 - `volumes`: Monta los directorios locales `./drive` y `./record` dentro del contenedor.
 
-Para desarrollar el entorno de prueba usamos Apache Guacamole lo cual
-implica la implementación y configuración de esta herramienta de acceso remoto 
-de código abierto en un entorno de red. Apache Guacamole se utiliza 
-para permitir a los usuarios acceder de forma segura a escritorios 
-y aplicaciones remotas a través de un navegador web estándar, 
-sin necesidad de instalar software adicional en sus dispositivos.
+### Apache Guacamole
+Hemos utilizado Apache Guacamole como una solución de acceso remoto para facilitar el desarrollo y las pruebas de la aplicación. Apache Guacamole es un cliente de escritorio remoto basado en web que nos permite acceder a las aplicaciones y recursos del proyecto de forma remota a través de un navegador web.
 
-El despliegue de Apache Guacamole implica varios pasos. En primer lugar, 
-se requiere un servidor donde se ejecutará la aplicación. Este servidor debe 
-tener los requisitos de hardware y software adecuados para soportar el tráfico 
-y la carga de trabajo esperada. Luego, se instala y configura el servidor de 
-Guacamole, siguiendo las instrucciones proporcionadas en la documentación 
-oficial.
+Al utilizar Guacamole, hemos podido acceder de manera segura a las instancias de contenedor de Docker donde se ejecuta la aplicación. Esto nos ha brindado la capacidad de realizar pruebas exhaustivas, depurar problemas y garantizar un acceso fácil y seguro a la aplicación para todo el equipo de desarrollo.
 
-Después de la configuración del servidor, se procede a configurar los 
-recursos remotos a los que los usuarios podrán acceder. 
-Esto puede incluir escritorios virtuales, servidores de aplicaciones o 
-cualquier otro recurso remoto compatible. Cada recurso se 
-configura individualmente en Guacamole, especificando los detalles de 
-conexión necesarios, como direcciones IP, puertos y credenciales de acceso.
+Para implementar Apache Guacamole lo cual implica la implementación y configuración de esta herramienta de acceso remoto de código abierto en un entorno de red. Apache Guacamole se utiliza para permitir a los usuarios acceder de forma segura a escritorios y aplicaciones remotas a través de un navegador web estándar, sin necesidad de instalar software adicional en sus dispositivos.
 
-Una vez que los recursos remotos están configurados, se pueden crear conexiones 
-y grupos de conexiones en Guacamole para organizar y gestionar el acceso 
-de los usuarios. Se pueden establecer políticas de acceso y 
-permisos para controlar quién puede acceder a qué recursos.
+El despliegue de Apache Guacamole implica varios pasos. En primer lugar, se requiere un servidor donde se ejecutará la aplicación. Este servidor debe 
+tener los requisitos de hardware y software adecuados para soportar el tráfico y la carga de trabajo esperada. Luego, se instala y configura el servidor de Guacamole, siguiendo las instrucciones proporcionadas en la documentación oficial.
 
-Finalmente, los usuarios pueden acceder a los recursos remotos a través de un 
-navegador web utilizando la interfaz web de Guacamole. Desde allí, 
-pueden iniciar sesiones y trabajar con los escritorios o aplicaciones 
-remotas como si estuvieran utilizando localmente.
+Después de la configuración del servidor, se procede a configurar los recursos remotos a los que los usuarios podrán acceder. Esto puede incluir escritorios virtuales, servidores de aplicaciones o cualquier otro recurso remoto compatible. Cada recurso se configura individualmente en Guacamole, especificando los detalles de conexión necesarios, como direcciones IP, puertos y credenciales de acceso.
 
-En resumen, un despliegue de Apache Guacamole implica instalar y 
-configurar el servidor de Guacamole, configurar los recursos remotos y 
-establecer políticas de acceso. Esto permite a los usuarios acceder de forma 
-segura a escritorios y aplicaciones remotas a través de un navegador web.
+Una vez que los recursos remotos están configurados, se pueden crear conexiones y grupos de conexiones en Guacamole para organizar y gestionar el acceso 
+de los usuarios. Se pueden establecer políticas de acceso y permisos para controlar quién puede acceder a qué recursos.
+
+Finalmente, los usuarios pueden acceder a los recursos remotos a través de un navegador web utilizando la interfaz web de Guacamole. Desde allí, 
+pueden iniciar sesiones y trabajar con los escritorios o aplicaciones remotas como si estuvieran utilizando localmente.
 
 
 ## Resultados y validación
