@@ -334,9 +334,16 @@ pueden iniciar sesiones y trabajar con los escritorios o aplicaciones remotas co
 
 ## Capturas de pantalla de Apache Guacamole:
 
-
-![image](https://github.com/alexaib2002/project-dataworks_base/assets/91572439/aebfb58c-c870-4b38-8645-1aad9a992e64)
 _Página principal_
+![image](https://github.com/alexaib2002/project-dataworks_base/assets/91572439/aebfb58c-c870-4b38-8645-1aad9a992e64)
+
+_Pagina de inicio_
+![image](https://github.com/Kaiscer/guacamole/assets/91572439/6edbd242-bc1f-4095-aed3-24656830635b)
+
+_Instancia_
+![image](https://github.com/Kaiscer/guacamole/assets/91572439/8ee3bd14-e6c1-4d7c-9733-ef7b8d4752bb)
+
+![image](https://github.com/Kaiscer/guacamole/assets/91572439/5f2d7f81-14f0-413f-bf7b-397047c9a013)
 
 ## Resultados y validación
 
